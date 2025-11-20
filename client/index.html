@@ -1,0 +1,55 @@
+<html>
+	<head>
+		<title> Even Odd App </title>
+		<style>
+			* { font-size: 40px; 	text-align:center;	margin:auto;	}
+			body { background-color: azure; }
+		</style>
+	</head>
+	<body>
+		<br/>
+		<h1> Even Odd App </h1>
+		<br/>
+		<form method="GET"	onsubmit="find()">
+			<input type="number"	id="num"		placeholder="Enter Integer" />
+			<br/><br/>
+			<input type="submit"	name="Check Even/Odd" />
+		</form>
+		<br/>
+			<h2 id="msg"></h2>
+		<script>
+			function find()
+			{
+				event.preventDefault();
+
+				let num = document.getElementById("num");
+				let msg = document.getElementById("msg");
+
+				if (num.value === "")
+				{
+					alert("Please Enter Integer");
+					msg.innerHTML = "";
+					return;
+				}
+
+				let n = parseInt(num.value);
+				let url = "http://localhost:8080/check/" + n;
+				fetch(url)
+				.then(res => res.text())
+				.then(data => {
+					msg.innerHTML = data;
+				})
+				.catch(err => {
+					alert("issue " + err);
+				});
+				
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
